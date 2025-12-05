@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Community Library</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <nav>
+        <div class="nav-container">
+            <span id="profile-avatar" class="hidden">
+                <a href="#" id="profile-initial" title="My Profile"></a>
+            </span>
+            <div class="logo">Community Library</div>
+            <div class="nav-links">
+                <a href="#home" id="navHome">Home</a>
+                <a href="#member" id="navMember" class="hidden">Member Dashboard</a>
+                <a href="#admin" id="navAdmin" class="hidden">Admin Panel</a>
+                <a href="#catalog" id="navCatalog">Catalog</a>
+                <a href="#about" id="navAbout">About</a>
+                <a href="#contact" id="navContact">Contact</a>
+
+                <span id="authLinks">
+                    <a href="#" id="navLogin">Login</a>
+                </span>
+
+                <span id="userLinks" class="hidden">
+                    <a href="#" id="navLogout">Logout</a>
+                </span>
+            </div>
+        </div>
+    </nav>
+
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1>Welcome to Our Community Library</h1>
+            <p>Explore thousands of physical books, borrow your next read, and connect with fellow book lovers</p>
+            <a href="#catalog" class="cta-button">Browse Catalog</a>
+        </div>
+    </section>
+
+    <div class="container">
+        <section class="features">
+            <div class="feature-card">
+                <div class="feature-icon">📚</div>
+                <h3>Extensive Collection</h3>
+                <p>Access thousands of physical books across all genres and subjects</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🔍</div>
+                <h3>Smart Search</h3>
+                <p>Find exactly what you're looking for with our advanced catalog search</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🏛️</div>
+                <h3>Physical Access</h3>
+                <p>Visit our library location to browse and borrow books in person</p>
+            </div>
+        </section>
+
+        <section class="search-section">
+            <h2>Find Your Next Read</h2>
+            <div class="search-bar">
+                <input type="text" id="searchInput" placeholder="Search by title, author, or category...">
+                <button id="searchBtn">Search</button>
+            </div>
+        </section>
+
+        <section class="catalog-section" id="catalog">
+            <h2 class="section-title">Book Catalog</h2>
+            <table id="booksTable">
+                <thead>
+                    <tr>
+                        <th data-key="title">Title</th>
+                        <th data-key="author">Author</th>
+                        <th data-key="category">Category</th>
+                        <th data-key="available">Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td colspan="5">Loading books...</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="pagination" id="pagination"></div>
+        </section>
+
+        <section id="about" class="catalog-section hidden">
+            <h2 class="section-title">About Us</h2>
+            <p style="text-align: center;">We are a community library dedicated to providing free access to knowledge through physical books and resources. Our mission is to foster a love of reading and learning in our community.</p>
+        </section>
+
+        <section id="contact" class="catalog-section hidden">
+            <h2 class="section-title">Contact Us</h2>
+            <p style="text-align: center;">
+                Visit us at: 123 Library Lane, Bookville<br>
+                Email us at: info@communitylibrary.com<br>
+                Phone: (555) 123-4567<br>
+                Hours: Mon-Fri 9am-8pm, Sat 10am-6pm, Sun 12pm-5pm
+            </p>
+        </section>
+
+        <section id="profilePage" class="catalog-section hidden">
+            <h2 class="section-title">My Profile</h2>
+            <div class="profile-card">
+                <h3 style="margin-bottom: 1.5rem; color: #8D6E63;">Account Details</h3>
+                <div class="profile-detail">
+                    <strong>Username:</strong> <span id="profileUsername">N/A</span>
+                </div>
+                <div class="profile-detail">
+                    <strong>Email:</strong> <span id="profileEmail">N/A</span>
+                </div>
+                <div class="profile-detail">
+                    <strong>Member Since:</strong> <span id="profileDate">N/A</span>
+                </div>
+                <div class="profile-detail">
+                    <strong>Books Borrowed:</strong> <span id="profileBooks">0</span>
+                </div>
+                <div class="profile-detail">
+                    <strong>Total Fines:</strong> $<span id="profileTotalFines">0.00</span>
+                </div>
+
+                <button class="auth-button" id="editProfileBtn"
+                    style="width: 100%; margin-top: 2rem; background-color: #8D6E63;">
+                    Edit Profile
+                </button>
+            </div>
+        </section>
+    </div>
+
+    <section class="auth-page hidden" id="editProfilePage">
+        <div class="auth-container">
+            <h2>Edit Your Profile</h2>
+            <form id="editProfileForm">
+                <div class="form-group">
+                    <label for="editUsername">Username</label>
+                    <input type="text" id="editUsername" name="username" required>
+                    <div class="error-message" id="editUsernameError"></div>
+                </div>
+                <div class="form-group">
+                    <label for="editEmail">Email</label>
+                    <input type="email" id="editEmail" name="email" required>
+                    <div class="error-message" id="editEmailError"></div>
+                </div>
+                <button type="submit" class="auth-button">Save Changes</button>
+                <button type="button" id="cancelEditBtn" class="auth-button"
+                    style="background-color: #BCAAA4; margin-top: 1rem;">Cancel</button>
+            </form>
+        </div>
+    </section>
+
+    <section class="auth-page hidden" id="loginPage">
+        <div class="auth-container">
+            <h2>Login to Your Account</h2>
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="loginEmail">Email</label>
+                    <input type="email" id="loginEmail" name="email" required>
+                    <div class="error-message" id="loginEmailError"></div>
+                </div>
+                <div class="form-group">
+                    <label for="loginPassword">Password</label>
+                    <input type="password" id="loginPassword" name="password" maxlength="6" required>
+                    <div class="error-message" id="loginPasswordError"></div>
+                </div>
+                <button type="submit" class="auth-button">Login</button>
+                <p class="switch-form">
+                    Don't have an account? <a href="#" id="switchToRegister">Register here</a>
+                </p>
+            </form>
+        </div>
+    </section>
+
+    <section class="auth-page hidden" id="registerPage">
+        <div class="auth-container">
+            <h2>Create New Account</h2>
+            <form id="registerForm">
+                <div class="form-group">
+                    <label for="registerUsername">Username</label>
+                    <input type="text" id="registerUsername" name="username" required>
+                    <div class="error-message" id="registerUsernameError"></div>
+                </div>
+                <div class="form-group">
+                    <label for="registerEmail">Email</label>
+                    <input type="email" id="registerEmail" name="email" required>
+                    <div class="error-message" id="registerEmailError"></div>
+                </div>
+                <div class="form-group">
+                    <label for="registerPassword">Password</label>
+                    <input type="password" id="registerPassword" name="password" maxlength="6" required>
+                    <div class="error-message" id="registerPasswordError"></div>
+                </div>
+                <div class="form-group">
+                    <label for="registerConfirmPassword">Confirm Password</label>
+                    <input type="password" id="registerConfirmPassword" name="confirmPassword" maxlength="6" required>
+                    <div class="error-message" id="registerConfirmPasswordError"></div>
+                </div>
+                <button type="submit" class="auth-button">Register</button>
+                <p class="switch-form">
+                    Already have an account? <a href="#" id="switchToLogin">Login here</a>
+                </p>
+            </form>
+        </div>
+    </section>
+       
+    <div id="member" class="page hidden">
+        <div class="container">
+            <h2 class="section-title">Welcome, <span id="memberName">Member</span>!</h2>
+            <div class="dashboard-cards">
+            <div class="card">
+               <h3>Profile 👤</h3>
+               <p>Name: <span id="memberProfileName"></span></p>
+               <p>Email: <span id="memberProfileEmail"></span></p>
+           </div>
+
+            <div class="card">
+               <h3>Books Borrowed 📚</h3>
+               <ul id="memberBorrowedBooks"></ul>
+           </div>
+
+          <div class="card">
+            <h3 class="accordion-header">Notifications 🔔 (<span id="notifCount">0</span>)</h3>
+            <ul class="accordion-content" id="memberNotifications">
+            </ul>
+          </div>
+      </div>
+      </div>
+
+    <div class="container">
+    <div class="card">
+        <h2 class="section-title">Your Borrowed Books</h2>
+        <table id="memberBorrowedTable">
+          <thead>
+             <tr>
+             <th>Title</th>
+             <th>Author</th>
+             <th>Category</th>
+             <th>Status</th>
+            </tr>
+         </thead>
+         <tbody>
+         </tbody>
+        </table>
+        <h2 class="section-title">Your Pending Reservations</h2>
+        <table id="memberReservationsTable">
+          <thead>
+             <tr>
+             <th>Title</th>
+            <th>Date</th>
+            <th>Status</th>
+            <th>Action</th>
+            </tr>
+         </thead>
+         <tbody>
+         </tbody>
+        </table>
+    </div>
+    </div>
+    </div>
+
+    <div id="admin" class="page hidden">
+        <div class="container">
+            <h2 class="section-title">Admin Dashboard</h2>
+
+            <div class="admin-dashboard-cards">
+                <div class="admin-card">    
+                    <h3>Total Members 👥</h3>
+                    <p id="statMembers">150 Members</p>
+                </div>
+
+                <div class="admin-card">
+                    <h3>Total Books 📚</h3>
+                    <p id="statBooks">300 Books</p>
+                </div>
+
+                <div class="admin-card">
+                    <h3>Pending Returns ⏰</h3>
+                    <p id="statReturns">5 Pending</p>
+                </div>
+
+                <div class="admin-card">
+                    <h3>Most Borrowed Book ⭐</h3>
+                    <p id="statTopBook">1984</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="admin-tabs">
+            <button class="tab-btn active" data-tab="membersTab">Members</button>
+            <button class="tab-btn" data-tab="booksTab">Books</button>
+            <button class="tab-btn" data-tab="reportsTab">Reports</button>
+        </div>
+
+        <section id="membersTab" class="admin-tab-content">
+            <div class="member-search">
+                <input type="text" id="memberBookSearch" placeholder="Search books by name ..." />
+                <button id="memberSearchBtn" class="member-btn">Search</button>
+            </div>
+
+            <h2 class="section-title">Manage Members</h2>
+            <table id="membersTable" class="admin-table">
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Books Borrowed</th>
+                        <th>Total Fines</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                </tbody>
+            </table>
+            <h2 class="section-title">Pending Reservations</h2>
+            <table id="adminReservationsTable" class="admin-table">
+                <thead>
+                  <tr>
+                    <th>Member</th>
+                    <th>Book</th>
+                    <th>Date</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody></tbody>
+            </table>            
+        </section>
+
+        <section id="booksTab" class="admin-tab-content hidden">
+            <h2 class="section-title">Manage Books</h2>
+
+            <div class="admin-search">
+                <input type="text" id="adminBookSearch" placeholder="Search books by title, author, or category..." />
+                <button id="adminSearchBtn" class="admin-btn">Search</button>
+            </div>
+
+            <button class="add-book-btn">+ Add New Book</button>
+
+            <table class="admin-table">
+                <thead>
+                    <tr>
+                        <th>Title</th>
+                        <th>Author</th>
+                        <th>Category</th>
+                        <th>Total Copies</th>
+                        <th>Available Copies</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="booksTableAdmin">
+                    <tr><td colspan="6">Loading books...</td></tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section id="reportsTab" class="admin-tab-content hidden">
+            <h2 class="section-title">Reports & Statistics</h2>
+
+            <div class="reports-grid">
+                <div class="report-box">
+                    <h3>Most Borrowed Books</h3>
+                    <ul id="reportMostBorrowed">
+                        <li>Loading...</li>
+                    </ul>
+                </div>
+
+                <div class="report-box">
+                    <h3>Member Activity</h3>
+                    <ul id="reportMemberActivity">
+                        <li>Loading...</li>
+                    </ul>
+                </div>
+            </div>
+            <div style="margin-top:12px;">
+                <button onclick="downloadMostBorrowedCSV()" class="admin-btn">Download Most Borrowed (CSV)</button>
+                <button onclick="printReportsAsPDF()" class="admin-btn">Print Reports (PDF)</button>
+            </div>
+        </section>
+    </div>
+
+
+    <section id="memberFullView" class="admin-tab-content hidden">
+        <h2 class="section-title">Member Borrowed Books Details</h2>
+
+        <button id="backToMembersBtn" class="admin-btn back-btn">
+            ← Back to Members
+        </button>
+
+        <h3 id="memberFullViewName" class="member-name"></h3>
+        <h4 id="memberFullViewEmail" class="member-email"></h4>
+
+        <table class="admin-table" id="memberFullViewTable">
+            <thead>
+                <tr>
+                    <th>Book Title</th>
+                    <th>Fine ($)</th>
+                </tr>
+            </thead>
+            <tbody></tbody>
+        </table>
+
+        <h3 class="total-fine-title">
+            Total Fine: $<span id="memberFullTotalFine">0.00</span>
+        </h3>
+    </section>
+
+    <footer>
+        <p>&copy; 2025 Community Library. All rights reserved.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
